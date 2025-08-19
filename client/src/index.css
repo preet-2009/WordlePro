@@ -1,0 +1,457 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Dancing+Script:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Elegant warm theme colors */
+  --background: 222 12% 8%;
+  --foreground: 60 9% 98%;
+  --card: 222 12% 10%;
+  --card-foreground: 60 9% 96%;
+  --popover: 222 12% 10%;
+  --popover-foreground: 60 9% 96%;
+  --primary: 38 92% 58%;
+  --primary-foreground: 222 12% 8%;
+  --secondary: 222 12% 16%;
+  --secondary-foreground: 60 9% 96%;
+  --muted: 222 12% 14%;
+  --muted-foreground: 60 5% 65%;
+  --accent: 35 100% 65%;
+  --accent-foreground: 222 12% 8%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 60 9% 98%;
+  --border: 222 12% 20%;
+  --input: 222 12% 16%;
+  --ring: 38 92% 58%;
+  --radius: 0.75rem;
+  --chart-1: 38 92% 58%;
+  --chart-2: 35 100% 65%;
+  --chart-3: 25 95% 60%;
+  --chart-4: 15 90% 65%;
+  --chart-5: 10 85% 70%;
+  
+  /* Elegant specific colors */
+  --golden: 38 92% 58%;
+  --warm-orange: 35 100% 65%;
+  --soft-purple: 260 80% 70%;
+  --elegant-bg: 222 12% 6%;
+  --glass-bg: rgba(255, 193, 7, 0.05);
+  --glass-border: rgba(255, 193, 7, 0.15);
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background: linear-gradient(135deg, 
+    hsl(230, 15%, 12%) 0%, 
+    hsl(225, 12%, 15%) 25%,
+    hsl(220, 10%, 18%) 50%,
+    hsl(215, 8%, 20%) 75%,
+    hsl(210, 6%, 16%) 100%
+  );
+  color: hsl(var(--foreground));
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  cursor: default;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 30%, rgba(255, 193, 7, 0.05) 0%, transparent 50%),
+              radial-gradient(circle at 80% 70%, rgba(138, 43, 226, 0.08) 0%, transparent 50%),
+              radial-gradient(circle at 40% 80%, rgba(0, 191, 255, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+body > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Custom cursor styles */
+button, a, [role="button"] {
+  cursor: pointer;
+}
+
+input, textarea {
+  cursor: text;
+}
+
+/* Startup transition styling */
+.startup-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg,
+    hsl(222, 12%, 4%) 0%,
+    hsl(222, 12%, 8%) 50%,
+    hsl(222, 12%, 6%) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.startup-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 4rem;
+  font-weight: 700;
+  background: linear-gradient(45deg, 
+    hsl(var(--golden)), 
+    hsl(var(--warm-orange)), 
+    hsl(var(--soft-purple))
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  animation: startup-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes startup-glow {
+  from {
+    filter: drop-shadow(0 0 20px hsl(var(--golden) / 0.5));
+    transform: scale(1);
+  }
+  to {
+    filter: drop-shadow(0 0 40px hsl(var(--golden) / 0.8));
+    transform: scale(1.05);
+  }
+}
+
+.fade-out {
+  animation: fadeOut 1s ease-in-out forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Screen containers */
+.screen-container {
+  min-height: 100vh;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .screen-container {
+    padding: 1rem;
+    gap: 1rem;
+  }
+}
+
+/* Glass morphism effects with warm tones */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 
+    0 8px 32px rgba(255, 193, 7, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius);
+}
+
+/* Navigation styles */
+.nav-button {
+  background: hsl(var(--card));
+  border: 2px solid hsl(var(--border));
+  color: hsl(var(--foreground));
+  padding: 0.875rem 1.75rem;
+  border-radius: calc(var(--radius) + 2px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.025em;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+
+.nav-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.2), transparent);
+  transition: left 0.6s;
+}
+
+.nav-button:hover::before {
+  left: 100%;
+}
+
+.nav-button:hover {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border-color: hsl(var(--primary));
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px hsl(var(--primary) / 0.4), 0 4px 8px hsl(var(--primary) / 0.2);
+}
+
+.nav-button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px hsl(var(--primary) / 0.3);
+}
+
+/* Card styling */
+.elegant-card {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  max-width: 100%;
+}
+
+.elegant-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 768px) {
+  .elegant-card {
+    padding: 1.5rem;
+    margin: 0;
+  }
+}
+
+/* Game board styling */
+.game-tile {
+  width: 60px;
+  height: 60px;
+  border: 2px solid hsl(var(--border));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  background: hsl(var(--card));
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.game-tile.correct {
+  background: hsl(120, 60%, 45%);
+  border-color: hsl(120, 60%, 35%);
+  color: white;
+}
+
+.game-tile.present {
+  background: hsl(38, 92%, 58%);
+  border-color: hsl(38, 92%, 48%);
+  color: hsl(222, 12%, 8%);
+}
+
+.game-tile.absent {
+  background: hsl(var(--muted));
+  border-color: hsl(var(--muted-foreground));
+  color: hsl(var(--muted-foreground));
+}
+
+.game-tile.filled {
+  background: hsl(var(--secondary));
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--primary));
+}
+
+/* Virtual keyboard */
+.key-button {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--foreground));
+  padding: 0.75rem;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  font-size: 0.9rem;
+  min-width: 40px;
+  text-transform: uppercase;
+}
+
+.key-button:hover {
+  background: hsl(var(--secondary));
+  transform: translateY(-1px);
+}
+
+.key-button:active {
+  transform: translateY(0) scale(0.95);
+}
+
+.key-button.correct {
+  background: hsl(120, 60%, 45%);
+  border-color: hsl(120, 60%, 35%);
+  color: white;
+}
+
+.key-button.present {
+  background: hsl(38, 92%, 58%);
+  border-color: hsl(38, 92%, 48%);
+  color: hsl(222, 12%, 8%);
+}
+
+.key-button.absent {
+  background: hsl(var(--muted));
+  border-color: hsl(var(--muted-foreground));
+  color: hsl(var(--muted-foreground));
+}
+
+/* Animations */
+.slide-in {
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bounce-in {
+  animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.8) translateY(20px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.flip-tile {
+  animation: flipTile 0.6s ease-in-out;
+}
+
+@keyframes flipTile {
+  0% { transform: rotateX(0); }
+  50% { transform: rotateX(-90deg); }
+  100% { transform: rotateX(0); }
+}
+
+.shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Beautiful gradient backgrounds */
+.gradient-bg {
+  background: linear-gradient(135deg,
+    hsl(var(--golden) / 0.1) 0%,
+    hsl(var(--warm-orange) / 0.05) 50%,
+    transparent 100%
+  );
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .startup-text {
+    font-size: 2.5rem;
+  }
+  
+  .game-tile {
+    width: 50px;
+    height: 50px;
+    font-size: 1.25rem;
+  }
+  
+  .screen-container {
+    padding: 0.5rem;
+  }
+  
+  .elegant-card {
+    padding: 1.5rem;
+  }
+  
+  .key-button {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+    min-width: 35px;
+  }
+}
+
+@media (max-width: 480px) {
+  .startup-text {
+    font-size: 2rem;
+  }
+  
+  .game-tile {
+    width: 45px;
+    height: 45px;
+    font-size: 1.1rem;
+  }
+  
+  .elegant-card {
+    padding: 1rem;
+  }
+  
+  .key-button {
+    padding: 0.4rem;
+    font-size: 0.7rem;
+    min-width: 30px;
+  }
+}
+
+/* Custom blinking animation for absent letter rows */
+@keyframes row-blink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  25% {
+    opacity: 0.3;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.02);
+  }
+  75% {
+    opacity: 0.4;
+    transform: scale(0.99);
+  }
+}
+
+.row-blink {
+  animation: row-blink 1s ease-in-out;
+}
